@@ -158,6 +158,11 @@ Number of deletions, insertions, duplications, inversion, translocations, and un
 
 `bcftools view -i 'INFO/SVTYPE="DEL" || INFO/SVTYPE="INS" || INFO/SVTYPE="TRA" || INFO/SVTYPE="UNK" || INFO/SVTYPE="INV" || INFO/SVTYPE="DUP"' CherBrave_Run1output.vcf | wc -l`
 
+# Step 4 : view SV statistics using Survivor 
+`conda activate survivor`
+`SURVIVOR stats CherBrave_Run1output.vcf -1 -1 -1 CherBrave_Run1.gt.vcf.stats`
+`cat CherBrave_Run1.gt.vcf.stats`
+
 
 scp sjone218@dtn1.isaac.utk.edu:/lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Chr11.fasta\* .
 scp sjone218@dtn1.isaac.utk.edu:/lustre/isaac/proj/UTK0318/dogwood_genome/intermediate_files/CherBrave_Run1.Chr11.140M.bam\* .
